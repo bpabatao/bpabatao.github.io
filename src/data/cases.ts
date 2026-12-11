@@ -91,7 +91,7 @@ export const cases: CaseStudy[] = [
       {
         heading: "Delivery",
         paragraphs: [
-          "Blocking Snyk scans were rolled onto the newer portal pipelines and both API repos, and deploys on four repositories authenticate through keyless OIDC, taking long-lived keys out of their deploy paths.",
+          "Blocking Snyk scans were rolled onto the newer portal pipelines and both API repos, and deploys were moved onto keyless OIDC, which takes long-lived keys out of the deploy path.",
           "The admin portal's run went from about ten minutes to six in April 2026 by merging lint into the build and running the security scan in parallel; the core API's went from twelve to seven with esbuild transpile, cache-mounted installs and fail-fast, and the twenty-minute build hangs ended when the stale registry cache was dropped.",
         ],
       },
@@ -104,7 +104,7 @@ export const cases: CaseStudy[] = [
     outcomes: [
       "New tenant onboarding is provisioned through the control-plane's templated modules and a written runbook; existing tenants are migrating onto the same state.",
       "Per-client cost attribution, and drift detection on the stacks the control-plane owns.",
-      "The newer portal pipelines and both APIs block on a supply-chain scan before they deploy, and OIDC deploys removed long-lived AWS keys from four repositories.",
+      "The newer portal pipelines and both APIs block on a supply-chain scan before they deploy, and keyless OIDC deploys take long-lived AWS keys out of the deploy path.",
       "Pipeline runs dropped from about ten minutes to six on the admin portal (April 2026) and twelve to seven on the core API, and the twenty-minute build hangs are gone.",
     ],
   },

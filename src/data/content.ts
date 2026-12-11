@@ -141,7 +141,7 @@ export const currentJobs: Job[] = [
       "**Primary author (93%) of the internal developer platform** - a Terraform control-plane (9 stacks, ~60 AWS resource types) with a Fastify/React dashboard that plans, applies and attributes cost; the fleet is moving onto it tenant by tenant.",
       "**Found an account-takeover risk in registration identity verification and built the defense** - attempt lockout plus ZIP-based disambiguation on the identity path the tenant portals share.",
       "**Built the audit and observability layer as sole author** - outbound provider-call capture, tiered audit retention, an account-to-IP anomaly view and a takeover alert; one composite index took the sessions view from 102s to 2.4s.",
-      "**Cut CI from ~12 to ~7 min on the core API and ~10 to ~6 min on the admin portal** (esbuild, cache-mounted installs, fail-fast) while adding blocking Snyk gates (newer portals, both APIs) and keyless OIDC deploys on 4 repos.",
+      "**Cut CI from ~12 to ~7 min on the core API and ~10 to ~6 min on the admin portal** (esbuild, cache-mounted installs, fail-fast) while adding blocking Snyk gates (newer portals, both APIs) and keyless OIDC deploys.",
       "**Ran remediation across 6 pentest rounds** - triaged 60 findings into severity-labelled fix batches and refuted the false positives.",
       "**Built, measured and pruned the team's AI tooling** - kept a Claude PR reviewer in CI across the API and portal repos, shipped a Bedrock knowledge-base agent, and shelved a Bedrock auto-remediation service after 12 of 13 runs failed.",
       "**Own the billing-to-payments reconciler** (Oracle CCS vs Invoice Cloud) - it detects drift by default, repairs only when guarded, and replaced a batch sync I switched off.",

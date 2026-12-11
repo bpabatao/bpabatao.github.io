@@ -66,7 +66,7 @@
   <li><b>Primary author (93%) of the internal developer platform</b> - a Terraform control-plane (9 stacks, ~60 AWS resource types) with a Fastify/React dashboard that plans, applies and attributes cost; the fleet is moving onto it tenant by tenant.</li>
   <li><b>Found an account-takeover risk in registration identity verification and built the defense</b> - attempt lockout plus ZIP-based disambiguation on the identity path the tenant portals share.</li>
   <li><b>Built the audit and observability layer as sole author</b> - outbound provider-call capture, tiered audit retention, an account-to-IP anomaly view and a takeover alert; one composite index took the sessions view from 102s to 2.4s.</li>
-  <li><b>Cut CI from ~12 to ~7 min on the core API and ~10 to ~6 min on the admin portal</b> (esbuild, cache-mounted installs, fail-fast) while adding blocking Snyk gates (newer portals, both APIs) and keyless OIDC deploys on 4 repos.</li>
+  <li><b>Cut CI from ~12 to ~7 min on the core API and ~10 to ~6 min on the admin portal</b> (esbuild, cache-mounted installs, fail-fast) while adding blocking Snyk gates (newer portals, both APIs) and keyless OIDC deploys.</li>
   <li><b>Ran remediation across 6 pentest rounds</b> - triaged 60 findings into severity-labelled fix batches and refuted the false positives.</li>
   <li><b>Built, measured and pruned the team's AI tooling</b> - kept a Claude PR reviewer in CI across the API and portal repos, shipped a Bedrock knowledge-base agent, and shelved a Bedrock auto-remediation service after 12 of 13 runs failed.</li>
   <li><b>Own the billing-to-payments reconciler</b> (Oracle CCS vs Invoice Cloud) - it detects drift by default, repairs only when guarded, and replaced a batch sync I switched off.</li>
