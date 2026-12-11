@@ -18,14 +18,14 @@ export const cases: CaseStudy[] = [
     meta: {
       role: "Primary author of both generations, architecture and security owner",
       period: "2023 - present",
-      ownership: "58% of v1 · 76% of v2",
+      ownership: "Over half of v1 · 76% of v2",
       stack: ["Fastify 5", "TypeScript (strict)", "Zod", "MongoDB", "AWS SDK v3", "ECS Fargate", "Vitest"],
     },
     sections: [
       {
         heading: "Problem",
         paragraphs: [
-          "A fleet of utility companies each needed a customer portal that talks to Oracle Utilities CCS, the billing system of record. The v1 server I inherited when I joined in 2023 is an Express codebase that predates me (58% mine by commit today), and it had no clean way to vary behavior per tenant. Each new client meant forked code and another security audit.",
+          "A fleet of utility companies each needed a customer portal that talks to Oracle Utilities CCS, the billing system of record. The v1 server I inherited when I joined in 2023 is an Express codebase that predates me (more than half of its commits are now mine), and it had no clean way to vary behavior per tenant. Each new client meant forked code and another security audit.",
           "The v2 rebuild started in early 2026 with two goals: adding a tenant should take configuration only, and an authorization mistake should be hard to ship by accident. Six of the seven launched tenants run production on v1 today, and the seventh launched directly on v2 in June 2026. The first v1-to-v2 migration runs v2 beside its v1 service, certified, with the cutover held. Tenants move one at a time.",
         ],
       },
@@ -136,7 +136,7 @@ export const cases: CaseStudy[] = [
         heading: "Architecture",
         paragraphs: [
           "A wrapper records calls out to identity, mail, payment and billing providers alike, so an event exists whether the failure was ours or theirs. On the v2 capture path payloads are deep-redacted: tokens, passwords and identifiers. Measured volume is 156,656 events a day at 1.8 KB each, projected to about 35 GB at steady state.",
-          "Accountability is tiered. Admin writes record which fields changed and are kept for a year. On the v2 API, admin reads and impersonated sessions are captured too, attributed to the acting admin, and kept for ninety days.",
+          "Accountability is tiered. Admin writes are kept for a year. On the v2 API a write also records which fields changed, and admin reads and impersonated sessions are captured, attributed to the acting admin, and kept for ninety days.",
           "An account-to-IP fan-out view surfaces anomalies, and an alert fires on a suspicious email-change pattern.",
           "A composite index on tenant, environment, user and timestamp cut the sessions view 43x, and Bedrock spend is attributed to its own client in the cost dashboard so AI cost is visible next to everything else. A scheduled analyzer groups errors by code and endpoint and sends each pattern to Bedrock once, re-analyzing only when it spikes, spreads to more users or goes stale.",
         ],
