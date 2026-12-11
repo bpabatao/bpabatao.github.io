@@ -26,7 +26,7 @@ test("roles render in the two conventions with escaped text", () => {
   assert.ok(html.includes("<b>Senior Software Engineer</b> - CoDev (agency, embedded with BaseMap) | "));
   assert.ok(!html.includes("<h3>Full-Stack Software Engineer"));
   assert.ok(!/Menlo|monospace/.test(html), "one typeface: dates and contact use the body font");
-  assert.ok(html.includes("<li><b>Primary author of the fleet's core REST API, both generations</b> - 58% of v1"));
+  assert.ok(html.includes("<li><b>Primary author of the fleet's core REST API, both generations</b> - more than half of v1"));
   assert.ok(html.includes("Biopharma Strategy &amp; Collaboration Platform"));
   assert.ok(!html.includes("<b>Practices:</b>"));
 });

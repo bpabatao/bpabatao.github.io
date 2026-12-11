@@ -13,7 +13,7 @@
     "title": "Multi-Tenant Core API",
     "accent": "",
     "body": "The API behind the fleet's utility customer portals: two generations of it, and the migration from one to the other.",
-    "foot": "58% of v1 · 76% of v2 · Fastify 5 · TypeScript (strict) · Zod · MongoDB"
+    "foot": "Over half of v1 · 76% of v2 · Fastify 5 · TypeScript (strict) · Zod · MongoDB"
   },
   {
     "file": "og/control-plane.png",

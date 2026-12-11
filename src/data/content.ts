@@ -38,9 +38,9 @@ export const profile = {
   heroLine: "The Terraform that provisions a multi-tenant utility SaaS, the API it runs on, and the product customers use - built and operated end to end.",
   availabilityLine: `Open to Staff / Lead platform and product engineering roles · Remote (CET), async-first · EU work authorization · ${MARKETS}`,
   /* LinkedIn About, written in his own plainer voice; renderer uses it verbatim */
-  linkedinAbout: "I'm a Staff Software Engineer working remotely. For the last three years I've worked on a multi-tenant SaaS platform that runs the customer portals for 7 utility companies, serving about 850,000 active utility accounts between them. I'm now its most senior hands-on engineer.\n\nI wrote most of what it runs on: 58% of the original API, 76% of its second generation, and 93% of the Terraform control-plane the fleet is moving onto. I also keep it running: pipelines, monitoring, incidents, security fixes and the AWS bill.\n\nWhat I care about most is the unglamorous work that lets a small team move fast safely. Decisions get written down (I've authored 19 architecture decision records there). Standards are enforced in the pipeline, so they don't depend on review comments. Risky fixes ship behind a flag and get switched on one tenant at a time.\n\nI'm also one of three core engineers at Nmblr, an ISO 27001-certified strategy platform for biopharma, where I built the strategy clone engine, the archive/restore system and the observability layer.",
+  linkedinAbout: "I'm a Staff Software Engineer working remotely. For the last three years I've worked on a multi-tenant SaaS platform that runs the customer portals for 7 utility companies, serving about 850,000 active utility accounts between them. I'm now its most senior hands-on engineer.\n\nI wrote most of what it runs on: more than half of the original API, 76% of its second generation, and 93% of the Terraform control-plane the fleet is moving onto. I also keep it running: pipelines, monitoring, incidents, security fixes and the AWS bill.\n\nWhat I care about most is the unglamorous work that lets a small team move fast safely. Decisions get written down (I've authored 19 architecture decision records there). Standards are enforced in the pipeline, so they don't depend on review comments. Risky fixes ship behind a flag and get switched on one tenant at a time.\n\nI'm also one of three core engineers at Nmblr, an ISO 27001-certified strategy platform for biopharma, where I built the strategy clone engine, the archive/restore system and the observability layer.",
   markets: MARKETS,
-  updated: "2026-11-24",
+  updated: "2026-12-11",
   atsKeywords: ["Staff", "REST", "Python", "IAM", "Terraform", "AWS", "TypeScript", "multi-tenant", "OAuth", "CI/CD", "React", "Node", "GraphQL", "IDOR"],
   email: "jajapabatao@gmail.com",
   github: "https://github.com/bpabatao",
@@ -111,7 +111,7 @@ export const currentJobs: Job[] = [
       intro: "I'm the most senior hands-on engineer on a small team running a multi-tenant platform for utility customer portals. I set the standards, write the decision records, and own our AWS access in Terraform.",
       bullets: [
         "Authored 19 architecture decision records, 15 accepted. Moved standards out of code review and into pre-push and pipeline checks. Approved 135 of my teammates' PRs in 2026.",
-        "Wrote most of the core API, both generations: 58% of v1, which still serves six of the seven live tenants, and 76% of v2, which has served the seventh since June 2026.",
+        "Wrote most of the core API, both generations: more than half of v1, which still serves six of the seven live tenants, and 76% of v2, which has served the seventh since June 2026.",
         "Wrote 93% of our internal developer platform, a Terraform control-plane (9 stacks, about 60 AWS resource types) with a small dashboard on top. The fleet is moving onto it one tenant at a time.",
         "Found an account-takeover risk in registration identity verification and built the defense: attempt lockout plus a ZIP check.",
         "Took the sessions view from 102 seconds to 2.4 with one composite index.",
@@ -123,7 +123,7 @@ export const currentJobs: Job[] = [
     receipts: [
       "Most senior hands-on engineer on a small product team: set the standards the fleet adopts, own the team's AWS access as Terraform.",
       "Authored 19 architecture decision records (15 accepted); turned standards into gates - pre-push and pipeline verify checks, a lint rule instead of trusting review - and approved 135 PRs from teammates in 2026.",
-      "Primary author of both generations of the fleet's core API and the auth and Oracle CCS patterns they share - 58% of v1, serving six of the seven launched tenants; 76% of v2, serving the seventh since June 2026.",
+      "Primary author of both generations of the fleet's core API and the auth and Oracle CCS patterns they share - over half of v1, serving six of the seven launched tenants; 76% of v2, serving the seventh since June 2026.",
       "Primary author (93%) of the internal developer platform: a Terraform control-plane (9 stacks, ~60 AWS resource types) with a Fastify/React dashboard, onto which the fleet's provisioning is migrating tenant by tenant.",
       "Found an account-takeover risk in registration identity verification and built the defense - attempt lockout plus ZIP-based disambiguation on the shared identity path.",
       "Built a billing-authoritative duplicate-login reconciler for one tenant - a daily read-only prod sweep on Fargate in Terraform that fails closed on a stale login-usage feed, found frozen for about 2 months.",
@@ -137,11 +137,11 @@ export const currentJobs: Job[] = [
     ],
     resumeReceipts: [
       `**Set engineering standards as primary platform engineer** for ${fleetSize} tenants across production and test (${fleetPortals.length} live) - 15 accepted ADRs, shared provisioning modules, pre-push and pipeline gates.`,
-      `**Primary author of the fleet's core REST API, both generations** - 58% of v1, which serves 6 of the ${fleetPortals.length} live tenants, and 76% of v2 (Fastify, TypeScript, Zod, MongoDB on ECS Fargate), in production for the seventh since June 2026; own the shared auth and the Oracle CCS billing integration (OAuth 2.0).`,
+      `**Primary author of the fleet's core REST API, both generations** - more than half of v1, which serves 6 of the ${fleetPortals.length} live tenants, and 76% of v2 (Fastify, TypeScript, Zod, MongoDB on ECS Fargate), in production for the seventh since June 2026; own the shared auth and the Oracle CCS billing integration (OAuth 2.0).`,
       "**Primary author (93%) of the internal developer platform** - a Terraform control-plane (9 stacks, ~60 AWS resource types) with a Fastify/React dashboard that plans, applies and attributes cost; the fleet is moving onto it tenant by tenant.",
       "**Found an account-takeover risk in registration identity verification and built the defense** - attempt lockout plus ZIP-based disambiguation on the identity path the tenant portals share.",
       "**Built the audit and observability layer as sole author** - outbound provider-call capture, tiered audit retention, an account-to-IP anomaly view and a takeover alert; one composite index took the sessions view from 102s to 2.4s.",
-      "**Cut CI from ~12 to ~7 min on the core API and ~10 to ~6 min on the admin portal** (esbuild, cache-mounted installs, fail-fast) while adding blocking Snyk gates (newer portals, both APIs) and keyless OIDC deploys on 4 repos.",
+      "**Cut CI from ~12 to ~7 min on the core API and ~10 to ~6 min on the admin portal** (esbuild, cache-mounted installs, fail-fast) while adding blocking Snyk gates (newer portals, both APIs) and keyless OIDC deploys.",
       "**Ran remediation across 6 pentest rounds** - triaged 60 findings into severity-labelled fix batches and refuted the false positives.",
       "**Built, measured and pruned the team's AI tooling** - kept a Claude PR reviewer in CI across the API and portal repos, shipped a Bedrock knowledge-base agent, and shelved a Bedrock auto-remediation service after 12 of 13 runs failed.",
       "**Own the billing-to-payments reconciler** (Oracle CCS vs Invoice Cloud) - it detects drift by default, repairs only when guarded, and replaced a batch sync I switched off.",
@@ -289,7 +289,7 @@ export const flagships: Flagship[] = [
     title: "Multi-Tenant Core API",
     outcome:
       "Two generations of the fleet's core API: per-tenant behavior composed from config, OAuth 2.0 into Oracle CCS, and route-level ownership checks on account-scoped endpoints.",
-    ownership: "PRIMARY AUTHOR · 58% V1 / 76% V2",
+    ownership: "PRIMARY AUTHOR · OVER HALF OF V1 / 76% V2",
     stack: ["Fastify 5", "TypeScript", "Zod", "MongoDB", "ECS Fargate"],
   },
   {
@@ -350,7 +350,7 @@ export const secondaryProjects: SecondaryProject[] = [
   },
   {
     title: "Identity & Access",
-    description: "Built account-takeover defenses into registration, moved email and password changes off the browser on most portals, and put route permissions behind one declarative guard.",
+    description: "Built account-takeover defenses into registration, moved email and password changes off the browser, and put route permissions behind one declarative guard.",
     jobId: "hth",
   },
   {
