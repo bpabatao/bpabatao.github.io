@@ -67,7 +67,7 @@
   <li><b>Found an account-takeover risk in registration identity verification and built the defense</b> - attempt lockout plus ZIP-based disambiguation on the identity path the tenant portals share.</li>
   <li><b>Built the audit and observability layer as sole author</b> - outbound provider-call capture, tiered audit retention, an account-to-IP anomaly view and a takeover alert; one composite index took the sessions view from 102s to 2.4s.</li>
   <li><b>Cut CI from ~12 to ~7 min on the core API and ~10 to ~6 min on the admin portal</b> (esbuild, cache-mounted installs, fail-fast) while adding blocking Snyk gates (newer portals, both APIs) and keyless OIDC deploys.</li>
-  <li><b>Ran remediation across 6 pentest rounds</b> - triaged 60 findings into severity-labelled fix batches and refuted the false positives.</li>
+  <li><b>Ran remediation across 6 pentest rounds</b> - triaged 60 findings into severity-labeled fix batches and refuted the false positives.</li>
   <li><b>Built, measured and pruned the team's AI tooling</b> - kept a Claude PR reviewer in CI across the API and portal repos, shipped a Bedrock knowledge-base agent, and shelved a Bedrock auto-remediation service after 12 of 13 runs failed.</li>
   <li><b>Own the billing-to-payments reconciler</b> (Oracle CCS vs Invoice Cloud) - it detects drift by default, repairs only when guarded, and replaced a batch sync I switched off.</li>
 </ul>
@@ -78,9 +78,9 @@
 <div class="loc">Biopharma Strategy &amp; Collaboration Platform - London, UK (Remote)</div>
 <h3>Senior Full-Stack Engineer</h3>
 <ul>
-  <li><b>One of 3 core engineers, reporting to the CEO,</b> on an ISO 27001-certified biopharma strategy SaaS in private beta with enterprise pharma clients (React, TypeScript, Node, GraphQL, Prisma, AWS Elastic Beanstalk).</li>
+  <li><b>One of 3 core engineers, reporting to the CEO,</b> on an ISO 27001-certified biopharma strategy SaaS in private beta with enterprise pharma clients (React, TypeScript, Node.js, GraphQL, Prisma, AWS Elastic Beanstalk).</li>
   <li><b>Originated two subsystems from scratch:</b> a schema-driven engine (Prisma DMMF) that deep-clones entire strategies, and the archive/restore isolation system for the Edge module.</li>
-  <li><b>Fixed two concurrent-write races:</b> rating upserts now run in a transaction behind a Postgres advisory lock, and a duplicate-row race in a GraphQL sync resolver is gone.</li>
+  <li><b>Fixed two concurrent-write races:</b> rating upserts now run in a transaction behind a PostgreSQL advisory lock, and a duplicate-row race in a GraphQL sync resolver is gone.</li>
   <li><b>Built the in-house observability layer, then removed New Relic</b> - an Apollo plugin logs one structured event per GraphQL operation to CloudWatch, classed as fault, reject or noise; staging and production dashboards; Beanstalk logs in CloudWatch; Sentry hardened (tunnel, sourcemaps, gated replay).</li>
   <li><b>Built the AI assistant's per-strategy response controls</b> - a mode only internal strategy leads can set - plus its Notion-backed knowledge base and AI-endpoint hardening.</li>
 </ul>

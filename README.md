@@ -2,7 +2,7 @@
 
 Personal portfolio of Benedict Pabatao - Staff Software Engineer.
 
-Next.js 15 (static export) + React 19 + Tailwind CSS v4, CSS-only motion, deployed to GitHub Pages via Actions.
+Next.js 16 (static export) + React 19 + Tailwind CSS v4, CSS-only motion, deployed to GitHub Pages via Actions.
 
 ## Develop
 

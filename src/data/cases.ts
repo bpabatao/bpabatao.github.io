@@ -162,7 +162,7 @@ export const cases: CaseStudy[] = [
       role: "Originating engineer on two subsystems",
       period: "2024 - present",
       ownership: "1 of 3 core engineers",
-      stack: ["React", "TypeScript", "Node", "GraphQL", "Prisma", "PostgreSQL", "AWS"],
+      stack: ["React", "TypeScript", "Node.js", "GraphQL", "Prisma", "PostgreSQL", "AWS"],
     },
     sections: [
       {
