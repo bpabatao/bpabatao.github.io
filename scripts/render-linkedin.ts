@@ -55,7 +55,7 @@ function project(p: SecondaryProject): string {
 
 /* LinkedIn shows the first three skills as a badge and the first ten before "show more".
    Lead with the platform vocabulary a Staff search matches; the AWS service names follow. */
-const SKILLS_FIRST = ["AWS", "Terraform", "TypeScript", "Platform Engineering", "Multi-tenant provisioning", "Internal Developer Platform", "ECS Fargate", "System Design & Architecture", "Infrastructure-as-Code", "Node.js"];
+const SKILLS_FIRST = ["AWS", "Terraform", "TypeScript", "Platform Engineering", "Multi-tenant provisioning", "Internal Developer Platform", "ECS Fargate", "System Design & Architecture", "Infrastructure-as-Code (IaC)", "Node.js"];
 function skills(): string {
   const seen = new Set<string>();
   for (const g of stackGroups) for (const item of g.items) for (const s of item.split(/\s*(?:·|,|\s-\s)\s*/)) if (s && !seen.has(s)) seen.add(s);

@@ -1,5 +1,5 @@
-# updated 2026-12-12 - paste into LinkedIn > Projects > Terraform Control-Plane & IDP
-Terraform Control-Plane & IDP
+# updated 2026-12-12 - paste into LinkedIn > Projects > Terraform Control-Plane & Internal Developer Platform
+Terraform Control-Plane & Internal Developer Platform
 Associated with: ESC Partners / HometownHUB
 Nine Terraform stacks and a provisioning dashboard that turn tenant onboarding into a templated workflow - Cognito to CloudFront, WAF to KMS.
 Ownership: PRIMARY AUTHOR · 93%

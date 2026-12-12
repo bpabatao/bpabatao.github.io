@@ -7,6 +7,7 @@ Multi-tenant provisioning
 Internal Developer Platform
 ECS Fargate
 System Design & Architecture
+Infrastructure-as-Code (IaC)
 Node.js
 Lambda
 CloudFront
@@ -60,6 +61,5 @@ AWS Bedrock (Claude)
 AI code review in CI
 LLM knowledge bases (RAG)
 LLM evals
-Infrastructure-as-Code (IaC)
 Security & Compliance
 Incident Response
