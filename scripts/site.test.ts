@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cases } from "../src/data/cases.ts";
-import { currentJobs, profile } from "../src/data/content.ts";
+import { profile } from "../src/data/content.ts";
+import { FOLD_CAP, foldState } from "./fold.ts";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 if (!existsSync(resolve(ROOT, "out/index.html"))) throw new Error("out/index.html missing - run npm run build first");
@@ -31,8 +32,8 @@ test("hero carries the availability line and two buttons", () => {
 test("experience shows a short head per role and folds the rest", () => {
   // also shipped / earlier work live in the LinkedIn pack only
   assert.ok(!home.includes("also shipped (") && !home.includes("earlier work ("));
-  const tails = currentJobs.map((j) => j.receipts.length - (j.lede ? 1 : 0) - (j.visible ?? 6));
-  for (const t of tails) assert.ok(t <= 6, `fold holds at most 6, got ${t}`);
+  const tails = foldState().map((f) => f.folded);
+  for (const t of tails) assert.ok(t <= FOLD_CAP, `fold holds at most ${FOLD_CAP}, got ${t}`);
   const folds = tails.filter((t) => t > 0).length;
   assert.equal((home.match(/<details/g) ?? []).length, 1 + folds, "earlier roles + receipt folds");
   assert.equal((home.match(/>show \d+ more</g) ?? []).length, folds, "every current job past the cap folds its tail");

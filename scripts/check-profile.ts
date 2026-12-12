@@ -64,6 +64,17 @@ export function trackedTextFiles(): { label: string; text: string }[] {
   });
 }
 
+// One spelling per term in published copy; the fix is named so an unattended run can apply it.
+const WORDING: [RegExp, string][] = [
+  [/\blabelled\b/i, "labeled"],
+  [/\bNode\b(?!\.js)/, "Node.js"],
+  [/\bPostgres\b/, "PostgreSQL"],
+  [/\u2014/, "a plain dash"],
+];
+export function wordingHits(text: string, label: string): string[] {
+  return WORDING.filter(([re]) => re.test(text)).map(([re, fix]) => `${label}: "${text.match(re)![0]}" should be ${fix}`);
+}
+
 export function tokenHits(text: string, label: string): string[] {
   return TOKENS.filter(([, re]) => re.test(text)).map(([name]) => `${label}: looks like a ${name}`);
 }
@@ -147,7 +158,7 @@ function main(argv: string[]): void {
   }
   if (existsSync(linkedinDir)) for (const f of readdirSync(linkedinDir).filter((f) => f.endsWith(".txt"))) if (!(f in pack)) problems.push(`linkedin/${f} is orphaned - run npm run render`);
 
-  for (const { label, text } of narrativeFields()) problems.push(...tokenHits(text, label));
+  for (const { label, text } of narrativeFields()) problems.push(...tokenHits(text, label), ...wordingHits(text, label));
   problems.push(...tokenHits(html, "resume.html"));
 
   if (!ci) {

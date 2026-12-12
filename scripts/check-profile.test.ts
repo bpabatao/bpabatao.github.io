@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bulletProblems, dateProblems, denylistHits, keywordGaps, lintResumeHtml, slugProblems, tokenHits, trackedTextFiles } from "./check-profile.ts";
+import { bulletProblems, dateProblems, denylistHits, keywordGaps, lintResumeHtml, slugProblems, tokenHits, trackedTextFiles, wordingHits } from "./check-profile.ts";
 import { renderHtml } from "./render-resume.ts";
 import { buildResumeModel } from "./resume-model.ts";
 
@@ -24,6 +24,8 @@ test("negative fixtures fail", () => {
   assert.ok(tokenHits("key AKIAABCDEFGHIJKLMNOP here", "t").length === 1);
   assert.ok(tokenHits("token ATATT3xFfGF0abcdefghijklmnopqrstuvwxyz", "t").length === 1);
   assert.deepEqual(tokenHits("nothing", "t"), []);
+  assert.equal(wordingHits("severity-labelled batches on Node and Postgres", "t").length, 3);
+  assert.deepEqual(wordingHits("labeled, Node.js, PostgreSQL", "t"), []);
 });
 
 test("slugs map to diagrams and flagships", () => {

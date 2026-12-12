@@ -38,7 +38,7 @@ export const cases: CaseStudy[] = [
       {
         heading: "Architecture",
         paragraphs: [
-          "Fastify 5 on Node 22, ESM-only, TypeScript strict with no any types. Zod validates input at the boundary, and responses share one fixed envelope so clients parse a single shape.",
+          "Fastify 5 on Node.js 22, ESM-only, TypeScript strict with no any types. Zod validates input at the boundary, and responses share one fixed envelope so clients parse a single shape.",
           "On v2, admin reads and impersonated sessions are audited as well as writes, attributed to the acting admin. The audit records which fields a write changed, and the v2 capture path deep-redacts tokens, passwords and identifiers. Admin writes are kept for a year, admin reads for ninety days.",
           "Where the billing system of record and the payment provider disagree, a reconciler reports the drift first. Repairs run guarded and in shadow before they write, and the account-linking path guards against duplicate registrations and signup conflicts. Enforcing the ten-digit account number on one tenant's sign-in forms targeted about 215 CCS errors a day that partial or oversized numbers had been generating.",
           "Typecheck, lint, tests and a Snyk gate run in CI; Bitbucket Pipelines builds to ECR and deploys to ECS Fargate behind a shared ALB.",
