@@ -1,4 +1,4 @@
-# updated 2026-12-11 - paste into LinkedIn > Skills (one per line)
+# updated 2026-12-12 - paste into LinkedIn > Skills (one per line)
 AWS
 Terraform
 TypeScript
@@ -21,6 +21,7 @@ Route 53
 VPC
 ALB
 IAM
+SNS
 Elastic Beanstalk
 Docker
 Bitbucket Pipelines
@@ -58,6 +59,7 @@ Accessibility (WCAG 2.1 AA)
 AWS Bedrock (Claude)
 AI code review in CI
 LLM knowledge bases (RAG)
+LLM evals
 Infrastructure-as-Code (IaC)
 Security & Compliance
 Incident Response

@@ -40,7 +40,7 @@ export const profile = {
   /* LinkedIn About, written in his own plainer voice; renderer uses it verbatim */
   linkedinAbout: "I'm a Staff Software Engineer working remotely. For the last three years I've worked on a multi-tenant SaaS platform that runs the customer portals for 7 utility companies, serving about 850,000 active utility accounts between them. I'm now its most senior hands-on engineer.\n\nI wrote most of what it runs on: more than half of the original API, 76% of its second generation, and 93% of the Terraform control-plane the fleet is moving onto. I also keep it running: pipelines, monitoring, incidents, security fixes and the AWS bill.\n\nWhat I care about most is the unglamorous work that lets a small team move fast safely. Decisions get written down (I've authored 19 architecture decision records there). Standards are enforced in the pipeline, so they don't depend on review comments. Risky fixes ship behind a flag and get switched on one tenant at a time.\n\nI'm also one of three core engineers at Nmblr, an ISO 27001-certified strategy platform for biopharma, where I built the strategy clone engine, the archive/restore system and the observability layer.",
   markets: MARKETS,
-  updated: "2026-12-11",
+  updated: "2026-12-12",
   atsKeywords: ["Staff", "REST", "Python", "IAM", "Terraform", "AWS", "TypeScript", "multi-tenant", "OAuth", "CI/CD", "React", "Node", "GraphQL", "IDOR"],
   email: "jajapabatao@gmail.com",
   github: "https://github.com/bpabatao",
@@ -128,12 +128,12 @@ export const currentJobs: Job[] = [
       "Found an account-takeover risk in registration identity verification and built the defense - attempt lockout plus ZIP-based disambiguation on the shared identity path.",
       "Built a billing-authoritative duplicate-login reconciler for one tenant - a daily read-only prod sweep on Fargate in Terraform that fails closed on a stale login-usage feed, found frozen for about 2 months.",
       "Remediated pentest findings in severity-labelled batches across 6 test rounds - 60 findings triaged, false positives refuted.",
+      "Built a billing-system health checker in the internal platform API - it polls each live deployment's backend every 60 seconds and alerts on state change, with auto-maintenance shipped flag-gated, opt-in per deployment.",
       "Primary platform engineer for the multi-tenant AWS fleet - production and test - running CI/CD, CloudWatch observability, FinOps tooling, a shared ALB and Fargate Spot on the test fleet.",
       "Built a capability catalog (95 entries) and deployment registry in place of per-build flag lists - generated consumer files, a PROD-tier promotion diff, and boot refusal on an unknown deployment.",
       "Built a Fargate runner for the end-to-end suite - one task per tenant under an S3 lock, a nightly Step Functions run, and a Playwright Test port that replaces its legacy script after 3 matching shadow runs.",
-      "Took the billing-to-payments reconciler from a daily dry run to nightly apply-mode schedules - capped repairs on 5 production tenants and capped login merges (5 a night) on 4, each merge behind a recorded sign-off.",
+      "Took the billing-to-payments reconciler from a daily dry run to nightly apply-mode schedules - capped repairs on 5 production tenants and capped login merges (25 a night) on 5, each merge behind a recorded sign-off.",
       "Built and pruned the team's AI tooling: kept the Claude PR reviewer in CI across the API and portal repos, shelved the Bedrock auto-fix on evidence, shipped the knowledge-base agent.",
-      "Remediated a tenant's web portal and native app against WCAG 2.1 AA - 32 audit findings on web, 21 native-app violations - labelled controls, live regions, focus states, contrast and keyboard paths on shared components.",
     ],
     resumeReceipts: [
       `**Set engineering standards as primary platform engineer** for ${fleetSize} tenants across production and test (${fleetPortals.length} live) - 15 accepted ADRs, shared provisioning modules, pre-push and pipeline gates.`,
@@ -174,11 +174,11 @@ export const currentJobs: Job[] = [
       "Built the in-house observability layer - an Apollo plugin emits one structured event per GraphQL operation to CloudWatch, classed as fault, reject or noise, with staging and prod dashboards - then removed New Relic.",
       "Serialized rating upserts behind a Postgres advisory lock, killed a duplicate-groups race in a sync resolver, blocked re-entrant AI generation calls, and added double-press guards plus stale-poll reconciliation.",
       "Built per-strategy, per-user response controls for the AI assistant that only an internal strategy lead can set (clamped on read, refused on write otherwise), plus help-center retrieval.",
+      "Cut GraphQL codegen from 141 s to 1.4 s by loading the schema with graphql-import, and made staging deploys reuse an unchanged API build - about 10 min of a 12 min deploy.",
+      "Put admin and strategy-access checks on 3 GraphQL operations, moved collaborator and facilitator changes behind one strategy-scoped lead check, and held step guests and external experts to their scope in the assistant.",
       "Built the registry-driven data-dependency subsystem - GraphQL contract, resolver, modal - that warns before archiving or deleting finalized entities with dependents, then cascades the archive/restore across them.",
       "Hardened the AI endpoints - a per-user LLM rate limit, no prompt text in logs, and a generic message to the browser in place of provider errors.",
-      "Contributed to real-time collaboration (GraphQL subscriptions), OpenAI-backed generation features, and platform security (OWASP/IDOR, JWT sessions).",
       "Built the admin usage dashboard - usage events written in the same transaction as the user action, a frozen baseline for prior history, 5-minute activity blocks with a 30-minute session gap, and an AI request record.",
-      "Built a static help center from the Notion knowledge base to replace the third-party one - a cutover check on the 45 old paths, 13 slug redirects, and release-time auto-fix of flagged articles.",
       "Added ownership checks on image and key-insight writes, scoped brand rename to admins and the brand owner, and set invites to expire after 7 days with token-only signup.",
     ],
     resumeReceipts: [
@@ -360,7 +360,7 @@ export const secondaryProjects: SecondaryProject[] = [
   },
   {
     title: "CCS ↔ Invoice Cloud Reconciler",
-    description: "Reconciles two systems of record on a scheduled Lambda: daily detection reports (4x for one tenant), capped nightly repair schedules on 5 production tenants, and capped nightly login-merge schedules on 4 behind a recorded sign-off.",
+    description: "Reconciles two systems of record on a scheduled Lambda: daily detection reports (4x for one tenant), capped nightly repair schedules on 5 production tenants, and capped nightly login-merge schedules on 5 behind a recorded sign-off.",
     jobId: "hth",
   },
   {
@@ -458,7 +458,7 @@ export const stackGroups: StackGroup[] = [
     title: "Cloud & IaC",
     span: 2,
     items: [
-      "AWS - ECS Fargate, Lambda, CloudFront, Cognito, DynamoDB, EventBridge, ElastiCache, Secrets Manager, WAFv2, S3, Route 53, VPC, ALB, IAM, Elastic Beanstalk",
+      "AWS - ECS Fargate, Lambda, CloudFront, Cognito, DynamoDB, EventBridge, ElastiCache, Secrets Manager, WAFv2, S3, Route 53, VPC, ALB, IAM, SNS, Elastic Beanstalk",
       "Terraform",
       "Docker",
     ],
@@ -507,6 +507,7 @@ export const stackGroups: StackGroup[] = [
       "AWS Bedrock (Claude)",
       "AI code review in CI",
       "LLM knowledge bases (RAG)",
+      "LLM evals",
     ],
   },
   {
