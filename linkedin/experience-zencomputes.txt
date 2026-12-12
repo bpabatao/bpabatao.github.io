@@ -4,4 +4,4 @@ Zencomputes
 Mar 2019 - Feb 2020
 Singapore
 
-- Full-stack web development for studio and commerce clients (React, Node.js), deployed and operated on AWS Elastic Beanstalk.
+- Built and operated full-stack web projects for studio and commerce clients (React, Node.js) on AWS Elastic Beanstalk.
