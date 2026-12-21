@@ -40,7 +40,7 @@ export const profile = {
   /* LinkedIn About, written in his own plainer voice; renderer uses it verbatim */
   linkedinAbout: "I'm a Staff Software Engineer working remotely. For the last three years I've worked on a multi-tenant SaaS platform that runs the customer portals for 7 utility companies, serving about 850,000 active utility accounts between them. I'm now its most senior hands-on engineer.\n\nI wrote most of what it runs on: more than half of the original API, 76% of its second generation, and 93% of the Terraform control-plane the fleet is moving onto. I also keep it running: pipelines, monitoring, incidents, security fixes and the AWS bill.\n\nWhat I care about most is the unglamorous work that lets a small team move fast safely. Decisions get written down (I've authored 19 architecture decision records there). Standards are enforced in the pipeline, so they don't depend on review comments. Risky fixes ship behind a flag and get switched on one tenant at a time.\n\nI'm also one of three core engineers at Nmblr, an ISO 27001-certified strategy platform for biopharma, where I built the strategy clone engine, the archive/restore system and the observability layer.",
   markets: MARKETS,
-  updated: "2026-12-12",
+  updated: "2026-12-21",
   atsKeywords: ["Staff", "REST", "Python", "IAM", "Terraform", "AWS", "TypeScript", "multi-tenant", "OAuth", "CI/CD", "React", "Node", "GraphQL", "IDOR"],
   email: "jajapabatao@gmail.com",
   github: "https://github.com/bpabatao",
@@ -128,6 +128,7 @@ export const currentJobs: Job[] = [
       "Found an account-takeover risk in registration identity verification and built the defense - attempt lockout plus ZIP-based disambiguation on the shared identity path.",
       "Built a billing-authoritative duplicate-login reconciler for one tenant - a daily read-only prod sweep on Fargate in Terraform that fails closed on a stale login-usage feed, found frozen for about 2 months.",
       "Remediated pentest findings in severity-labeled batches across 6 test rounds - 60 findings triaged, false positives refuted.",
+      "Built a same-customer ownership check for staff tools that re-point a portal login to another billing account, on both API generations, then consolidated it into one check under a new decision record.",
       "Built a release gate for one tenant's weekly PROD train - a PR into the PROD branch must match the PREPROD tree and a signed list of client-approved capabilities, with a release manifest posted on the PR.",
       "Built a billing-system health checker in the internal platform API - it polls each live deployment's backend every 60 seconds and alerts on state change, with auto-maintenance shipped flag-gated, opt-in per deployment.",
       "Run the platform for the multi-tenant AWS fleet as its primary engineer - production and test - CI/CD, CloudWatch observability, FinOps tooling, a shared ALB and Fargate Spot on the test fleet.",
